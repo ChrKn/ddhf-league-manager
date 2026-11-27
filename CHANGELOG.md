@@ -4,6 +4,12 @@ Notable changes to the DDHF standings system.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).  
 Versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## Unreleased
+
+### Changed
+- Show the footer at the bottom of the viewscreen even if there is not enough content to push it 
+  down.
+
 ## 1.8.0 - 2026-11-14
 
 ### Added

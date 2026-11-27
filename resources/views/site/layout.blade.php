@@ -83,6 +83,12 @@
             background: var(--bg);
             color: var(--ink);
             font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            /* At least as tall as the window, so a short page still has its footer at the bottom;
+               main takes up the space that is left over. */
+            min-height: 100vh;
+            min-height: 100dvh;
+            display: flex;
+            flex-direction: column;
         }
 
         .wrap { max-width: 66rem; margin: 0 auto; padding: 0 1.25rem; }
@@ -198,7 +204,7 @@
 
         /* --- content ------------------------------------------------------- */
 
-        main { padding: 2rem 0 4rem; }
+        main { padding: 2rem 0 4rem; flex: 1 0 auto; }
 
         h1 { font-size: 1.6rem; margin: 0 0 .3rem; font-weight: 650; letter-spacing: -.01em; }
         h2 { font-size: 1.1rem; margin: 0; font-weight: 650; }
