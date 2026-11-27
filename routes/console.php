@@ -10,6 +10,21 @@ Artisan::command('inspire', function () {
 })->purpose('Display an inspiring quote');
 
 /*
+ * The log stream for `composer dev`. Pail needs pcntl, which PHP on Windows does not have; there it
+ * would exit with an error, and the whole dev environment with it. So it is started only where it
+ * can run, and elsewhere this says where the log is and leaves the other processes alone.
+ */
+Artisan::command('dev:logs', function () {
+    if (! function_exists('pcntl_fork')) {
+        $this->warn('Pail braucht die pcntl-Erweiterung, die es unter Windows nicht gibt. Das Log liegt in storage/logs/laravel.log.');
+
+        return 0;
+    }
+
+    return $this->call('pail', ['--timeout' => 0]);
+})->purpose('Streamt das Log, wo Pail laufen kann');
+
+/*
  * Everything this application does on its own hangs off one thing on a timer, and nothing else.
  * On a host with a crontab that is a line in it:
  *
