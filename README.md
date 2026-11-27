@@ -7,6 +7,7 @@ computed from them and published.
 - **Live:** https://ranglisten.ddhf.de/
 - **Issues and plans:** https://github.com/ChrKn/ddhf-league-manager/issues
 - **Changes:** [CHANGELOG.md](CHANGELOG.md)
+- **Documentation:** [docs/](docs/README.md) — scoring, imports, deployment and the reasoning behind them
 
 ## What it does
 
@@ -82,7 +83,8 @@ the queue is worked by the scheduler too:
   `deploy:check` prints).
 
 Mail (only *forgot my password*) goes out over SMTP; the settings are in `.env.example`. Run
-`php artisan deploy:check` after every deployment.
+`php artisan deploy:check` after every deployment. Details, moving the data and a checklist:
+[docs/deployment.md](docs/deployment.md).
 
 ## Releasing
 
@@ -91,6 +93,8 @@ The version lives in one place: the topmost release heading in `CHANGELOG.md`.
 1. Note changes under `## Unreleased` as they are made.
 2. On `develop`, rename that heading to `## x.y.z - <date>` and commit.
 3. `git switch master`, `git merge --no-ff develop -m "Release x.y.z"`, `git tag vx.y.z`.
+
+How the number is counted and what goes in the changelog: [docs/releasing.md](docs/releasing.md).
 
 ## License
 
